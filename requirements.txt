@@ -1,0 +1,63 @@
+# Astro Runtime includes the following pre-installed providers packages: https://www.astronomer.io/docs/astro/runtime-image-architecture#provider-packages
+
+
+# -------------------------
+# Core Data Processing
+# -------------------------
+numpy
+pandas
+scipy
+
+# -------------------------
+# Machine Learning
+# -------------------------
+scikit-learn
+xgboost
+lightgbm
+prophet
+statsmodels
+optuna
+shap
+category-encoders
+
+# -------------------------
+# Experiment Tracking / ML Ops
+# -------------------------
+mlflow
+joblib
+pandera
+
+# -------------------------
+# Visualization
+# -------------------------
+matplotlib
+seaborn
+plotly
+
+# -------------------------
+# Web APIs / Serving
+# -------------------------
+uvicorn
+pydantic
+httpx
+streamlit
+
+# -------------------------
+# Database / Storage
+# -------------------------
+sqlalchemy
+psycopg2-binary
+s3fs
+boto3
+
+# -------------------------
+# Utilities / Config
+# -------------------------
+python-dotenv
+pyyaml
+holidays
+
+# -------------------------
+# Testing
+# -------------------------
+pytest

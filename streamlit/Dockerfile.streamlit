@@ -1,0 +1,38 @@
+FROM python:3.11-slim
+
+# install system deps needed by some ML libs, esp LightGBM/OpenMP related stuff
+RUN apt-get update && apt-get install -y \
+    libgomp1 \
+    build-essential \
+    cmake \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# copy dependency list first so docker cache works better when app code changes
+COPY requirements.txt .
+
+# install python packages during build time, not container startup time
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy the rest of the app
+COPY . .
+
+# streamlit + mlflow/minio env setup
+ENV PYTHONUNBUFFERED=1
+ENV STREAMLIT_SERVER_PORT=8501
+ENV STREAMLIT_SERVER_ADDRESS=0.0.0.0
+ENV MLFLOW_TRACKING_URI=http://mlflow:5001
+ENV MLFLOW_S3_ENDPOINT_URL=http://minio:9000
+ENV AWS_ACCESS_KEY_ID=minioadmin
+ENV AWS_SECRET_ACCESS_KEY=minioadmin
+ENV AWS_DEFAULT_REGION=us-east-1
+
+EXPOSE 8501
+
+# simple health check for streamlit app
+HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health || exit 1
+
+# run streamlit directly; no shell wrapper needed
+CMD ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]

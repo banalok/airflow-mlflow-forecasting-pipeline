@@ -1,0 +1,4 @@
+class: XGBRegressor
+framework: xgboost.sklearn
+model_type: xgboost
+timestamp: '2026-03-15T00:19:18.762929'

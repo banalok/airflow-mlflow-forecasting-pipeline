@@ -1,0 +1,4 @@
+class: EnsembleModel
+framework: ml_models.ensemble_model
+model_type: ensemble
+timestamp: '2026-03-15T00:19:21.827573'

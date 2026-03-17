@@ -1,0 +1,19 @@
+services:
+  streamlit-ui:
+    build:
+      context: ./streamlit
+      dockerfile: Dockerfile.streamlit
+    working_dir: /app
+    ports:
+      - "8501:8501"
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5001
+      - MLFLOW_S3_ENDPOINT_URL=http://host.docker.internal:9000
+      - AWS_ACCESS_KEY_ID=minioadmin
+      - AWS_SECRET_ACCESS_KEY=minioadmin
+      - AWS_DEFAULT_REGION=us-east-1
+      - STREAMLIT_SERVER_FILE_WATCHER_TYPE=poll
+    volumes:
+      - ./streamlit:/app
+      - ./include:/usr/local/airflow/include:ro
+    restart: unless-stopped

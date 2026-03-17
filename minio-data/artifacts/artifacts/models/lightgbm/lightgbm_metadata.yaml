@@ -1,0 +1,4 @@
+class: LGBMRegressor
+framework: lightgbm.sklearn
+model_type: lightgbm
+timestamp: '2026-03-15T00:19:21.692656'
