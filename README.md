@@ -18,7 +18,7 @@ It demonstrates how common production ML infrastructure components work together
 
 The goal is to illustrate how a production-style ML pipeline is orchestrated and monitored.
 
-![Demo](demo.gif)
+![Demo](https://github.com/banalok/airflow-mlflow-forecasting-pipeline/blob/main/demo/demo.gif)
 
 
 ## System Overview
