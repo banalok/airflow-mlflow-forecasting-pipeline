@@ -203,13 +203,13 @@ streamlit/simple_predictor.py
 Docker is used to containerize the services required by the pipeline.
 
 For Airflow: docker-compose.override.yml
+
 For Stremalit UI: docker-compose.streamlit.yml
 
 ## Setting up Airflow with Astro CLI
 
 This project uses **Astronomer’s Astro CLI** to run Apache Airflow locally.  
-Astro CLI is the easiest way to start a local Airflow environment because it automatically builds the required Docker containers for Airflow components such as the scheduler, webserver, and metadata database. :contentReference[oaicite:0]{index=0}
-
+Astro CLI is the easiest way to start a local Airflow environment because it automatically builds the required Docker containers for Airflow components such as the scheduler, webserver, and metadata database. 
 To install and run Airflow using Astro CLI, refer to the official documentation:
 
 https://www.astronomer.io/docs/astro/cli/get-started-cli
